@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/akshayurankar/Desktop/**)",
+      "Bash(npm start)",
+      "Bash(pkill:*)",
+      "Bash(BROWSER=none npm start)",
+      "Bash(npm run build:*)",
+      "WebFetch(domain:www.figma.com)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

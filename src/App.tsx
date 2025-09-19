@@ -4,6 +4,7 @@ import { Box } from '@mui/material';
 import { ThemeProvider } from './context/ThemeContext';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
+import RightSidebar from './components/RightSidebar';
 import Dashboard from './pages/Dashboard';
 import OrderList from './pages/OrderList';
 
@@ -33,6 +34,7 @@ function App() {
               sx={{
                 flexGrow: 1,
                 pt: '70px', // Account for header height
+                pr: { xs: 0, lg: '320px' }, // Account for right sidebar width on large screens only
                 backgroundColor: 'background.default',
                 minHeight: '100vh',
               }}
@@ -45,6 +47,7 @@ function App() {
               </Routes>
             </Box>
           </Box>
+          <RightSidebar />
         </Box>
       </Router>
     </ThemeProvider>
