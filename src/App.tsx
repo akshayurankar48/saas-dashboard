@@ -1,25 +1,53 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Box } from '@mui/material';
+import { ThemeProvider } from './context/ThemeContext';
+import Sidebar from './components/Sidebar';
+import Header from './components/Header';
+import Dashboard from './pages/Dashboard';
+import OrderList from './pages/OrderList';
 
 function App() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleMobileMenuToggle = () => {
+    setMobileOpen(!mobileOpen);
+  };
+
+  const handleMobileMenuClose = () => {
+    setMobileOpen(false);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider>
+      <Router>
+        <Box sx={{ display: 'flex', minHeight: '100vh' }}>
+          <Sidebar 
+            mobileOpen={mobileOpen} 
+            onMobileClose={handleMobileMenuClose}
+          />
+          <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Header onMobileMenuToggle={handleMobileMenuToggle} />
+            <Box
+              component="main"
+              sx={{
+                flexGrow: 1,
+                pt: '70px', // Account for header height
+                backgroundColor: 'background.default',
+                minHeight: '100vh',
+              }}
+            >
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/orders" element={<OrderList />} />
+                <Route path="/projects" element={<Dashboard />} />
+                <Route path="/courses" element={<Dashboard />} />
+              </Routes>
+            </Box>
+          </Box>
+        </Box>
+      </Router>
+    </ThemeProvider>
   );
 }
 
